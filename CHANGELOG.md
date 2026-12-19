@@ -2,6 +2,10 @@
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
 
+## [1.0.6] – 2026-12-19
+### Buggfixar
+- Android: använd ogenomskinlig PNG som maskable ikon istället för SVG.
+
 ## [1.0.5] – 2026-12-19
 ### Nytt
 - Klickbart versionsnummer med ändringslogg direkt i appen.
