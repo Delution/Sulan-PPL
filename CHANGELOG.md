@@ -2,6 +2,16 @@
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
 
+## [1.3.0] – 2026-12-19
+### Träningspass
+- Nästa oavklarade set markeras diskret i turkost, inklusive assistansövningar. En stängd övning får samma markering när nästa set finns där.
+- Huvudlyft och assistansövningar kan fällas ihop; övningen fälls ihop automatiskt när alla set är markerade. Öppna igen för att korrigera.
+- Assistansövningar visar vikt och reps från senast genomförda pass (fyra markerade set). Föregående värden ändras inte vid inmatning av dagens vikt; de uppdateras efter genomfört pass. Endast ett tidigare resultat per övning och aktiva jämförelser sparas. Äldre data som saknar ett separat passresultat märks som ännu inte loggade.
+- Individuella namn på de fem träningsdagarna kan ändras under Inställningar & backup. Standardnamnen återkommer om fälten lämnas tomma. Träningsprogrammet och passordningen påverkas inte.
+### Kompatibilitet
+- Samma adress, ikon och installationsnamn. Befintliga träningsdata, timer och gamla säkerhetskopior fungerar fortsatt.
+- Nya automatiserade tester för setmarkering, hopfällning, föregående pass och passnamn.
+
 ## [1.2.0] – 2026-12-19
 ### Teknik och prestanda
 - Separata HTML-, CSS- och JavaScript-moduler för träningsprogram, övningsbank, progression, historik, timer, inställningar, lagring och uppdateringar. Inga externa bibliotek eller nya tjänster.

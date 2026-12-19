@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 class El{
- constructor(tag='div'){this.tag=tag;this.children=[];this.style={};this.dataset={};this.attributes={};this.classList={toggle(){}};this.value='';this.checked=false;this.disabled=false;this.hidden=false;this.validity={valid:true};this._text='';}
+ constructor(tag='div'){this.tag=tag;this.children=[];this.style={};this.dataset={};this.attributes={};this.classes=new Set();this.classList={toggle:(name,on)=>{if(on)this.classes.add(name);else this.classes.delete(name)},contains:name=>this.classes.has(name)};this.value='';this.checked=false;this.disabled=false;this.hidden=false;this.validity={valid:true};this._text='';}
  append(...nodes){this.children.push(...nodes)}
  replaceChildren(...nodes){this.children=nodes}
  add(n){this.append(n)}
@@ -11,13 +11,14 @@ class El{
  get textContent(){return this._text+this.children.map(c=>typeof c==='object'?c.textContent:c).join('')}
  get inert(){return !!this._inert} set inert(v){this._inert=v}
  setAttribute(k,v){this.attributes[k]=v}
+ removeAttribute(k){delete this.attributes[k]}
  addEventListener(){}
  showModal(){this.open=true}
  close(){this.open=false}
  remove(){}
  click(){}
  get valueAsNumber(){return this.value===''?NaN:Number(this.value)}
- querySelectorAll(q){const all=this.children.flatMap(x=>x instanceof El?[x,...x.querySelectorAll('*')]:[]);if(q==='*')return all;if(q==='input')return all.filter(x=>x.tag==='input');if(q==='details.extra')return all.filter(x=>x.tag==='details'&&x.className==='extra');return []}
+ querySelectorAll(q){const all=this.children.flatMap(x=>x instanceof El?[x,...x.querySelectorAll('*')]:[]);if(q==='*')return all;if(q==='input')return all.filter(x=>x.tag==='input');if(q==='[data-exercise]')return all.filter(x=>x.dataset.exercise!==undefined);if(q==='[data-set-key]')return all.filter(x=>x.dataset.setKey!==undefined);if(q==='details.extra')return all.filter(x=>x.tag==='details'&&x.className?.split(' ').includes('extra'));return []}
  querySelector(q){let a=this.querySelectorAll('*');if(q==='input')return a.find(x=>x.tag==='input');let m=q.match(/\[aria-label="(.*)"\]/);if(m)return a.find(x=>x.attributes['aria-label']===m[1]);m=q.match(/\[data-lift="(.*)"\]/);if(m)return a.find(x=>String(x.dataset.lift)===m[1]);return null}
 }
 const legacy={tm:[100,100,120,55],done:{'0-0-0':true},day:1,duration:90,end:0,extra:Array.from({length:5},()=>Array.from({length:4},()=>({name:'',weight:'',reps:''}))),bank:{Latsdrag:{weight:'55',reps:'12'}},favorites:['Latsdrag'],recent:['Latsdrag'],custom:['Egen test']};
@@ -29,13 +30,15 @@ globalThis.window={addEventListener(){}};
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
 globalThis.confirm=()=>true;globalThis.alert=()=>{};
 globalThis.Option=class extends El{constructor(t,v){super('option');this.textContent=t;this.value=v}};
-const stateModule=await import('../release-1.2.0/state.js');
-const {setDoneForAMRAP,recommend,showWeek,finishWeek,clearWeek}=await import('../release-1.2.0/progression.js');
-const {showHistory}=await import('../release-1.2.0/statistics.js');
-const {setWeight,days,baseTM}=await import('../release-1.2.0/program.js');
-const {e1rm}=await import('../release-1.2.0/validation.js');
-const {mountTM,render}=await import('../release-1.2.0/workouts.js');
-const {remember}=await import('../release-1.2.0/exercises.js');
+const stateModule=await import('../release-1.3.0/state.js');
+const {setDoneForAMRAP,recommend,showWeek,finishWeek,clearWeek}=await import('../release-1.3.0/progression.js');
+const {showHistory}=await import('../release-1.3.0/statistics.js');
+const {setWeight,days,baseTM}=await import('../release-1.3.0/program.js');
+const {e1rm}=await import('../release-1.3.0/validation.js');
+const {mountTM,render}=await import('../release-1.3.0/workouts.js');
+const {remember}=await import('../release-1.3.0/exercises.js');
+const {mountSettings}=await import('../release-1.3.0/settings.js');
+const {nextSet}=await import('../release-1.3.0/panels.js');
 test('all original prescribed weights remain unchanged with the original TM',()=>{
  for(let d=0;d<days.length;d++)for(let j=0;j<2;j++)for(const item of days[d][j+2][1].split(' ')){
    const w=item.split(':')[0];assert.equal(setWeight(w,d,j,baseTM),w.replace('.',','));
@@ -48,6 +51,19 @@ test('mobile training flow: load, render, exercise memory, progression, history,
  let s=stateModule.state;
  assert.equal(s.tm[0],100);assert.equal(s.done['0-0-0'],true);assert.equal(s.extra[1][0].weight,'55');assert.equal(s.bank.Latsdrag.reps,'12');
  assert.match(id('work').textContent,/Tisdag/);
+ const work=id('work'),panels=()=>work.querySelectorAll('[data-exercise]'),sets=()=>work.querySelectorAll('[data-set-key]');
+ let first=sets()[0];assert.equal(first.dataset.setKey,'1-0-0');assert.ok(first.classList.contains('next-set'));assert.equal(panels()[0].open,true);
+ first.querySelector('input').checked=true;first.querySelector('input').onchange();
+ assert.ok(!first.classList.contains('next-set'));assert.ok(sets()[1].classList.contains('next-set'));
+ for(let k=1;k<9;k++){const cb=sets()[k].querySelector('input');cb.checked=true;cb.onchange()}
+ assert.equal(panels()[0].open,false);assert.equal(panels()[0].classList.contains('exercise-complete'),true);
+ assert.equal(nextSet(s).key,'1-1-0');
+ panels()[0].open=true;render();assert.equal(panels()[0].open,true);
+ // Day labels are independent of fixed program and are stored as plain text.
+ mountSettings();id('day-names').querySelectorAll('input')[1].value='Ben A';await id('save-day-names').onclick();
+ assert.equal(s.dayNames[1],'Ben A');assert.match(work.textContent,/Ben A/);assert.equal(id('nav').children[1].textContent,'Ben A');
+ id('day-names').querySelectorAll('input')[1].value='';await id('save-day-names').onclick();assert.match(work.textContent,/Tisdag/);
+
  remember({name:'Latsdrag',weight:'60',reps:'10'});stateModule.save();assert.equal(s.bank.Latsdrag.weight,'60');
  for(let k=0;k<9;k++)s.done['1-0-'+k]=true;
  setDoneForAMRAP(1,0,2,true,'92.5');s.amrap[0].reps=6;stateModule.save();
