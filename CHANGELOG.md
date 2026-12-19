@@ -2,6 +2,11 @@
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
 
+## [1.1.2] – 2026-12-19
+### Förbättringar
+- Ny heltäckande PPL-appikon i båda PNG-storlekarna.
+- Ändringsloggen öppnas alltid högst upp med senaste versionen först.
+
 ## [1.1.1] – 2026-12-19
 ### Förbättringar
 - Nytt appnamn: Sulan PPL, inklusive installationsnamn och säkerhetskopior.
