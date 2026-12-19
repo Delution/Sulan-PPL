@@ -1,6 +1,11 @@
-# Ändringslogg – Sulan 5/3/1
+# Ändringslogg – Sulan PPL
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
+
+## [1.1.1] – 2026-12-19
+### Förbättringar
+- Nytt appnamn: Sulan PPL, inklusive installationsnamn och säkerhetskopior.
+- Äldre säkerhetskopior är fortsatt kompatibla. Lokal lagring och appadress är oförändrade.
 
 ## [1.1.0] – 2026-12-19
 ### Nytt
