@@ -2,6 +2,19 @@
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
 
+## [1.2.0] – 2026-12-19
+### Teknik och prestanda
+- Separata HTML-, CSS- och JavaScript-moduler för träningsprogram, övningsbank, progression, historik, timer, inställningar, lagring och uppdateringar. Inga externa bibliotek eller nya tjänster.
+- Oförändrade träningsviktsberäkningar, appdesign, PPL-ikon och appadress. Timerns text uppdateras endast vid förändring, och onödiga dubbelsparningar undviks.
+- Versionsmetadata delas mellan app och service worker. Versionsbundna resurser installeras tillsammans innan en uppdatering aktiveras; befintlig appversion fungerar offline under tiden.
+### Lagring och säkerhetskopior
+- IndexedDB sparar aktuell träningsdata och en reservpunkt; det tidigare localStorage-formatet behålls som kompatibel lokal journal och reserv vid lagringsfel.
+- Automatisk migrering av befintliga data; en återställningspunkt skapas vid första migreringen och före veckoavslut, nollställning och import. Återställ via Inställningar & backup. Endast en aktuell reservpunkt behålls.
+- Äldre JSON-säkerhetskopior i format 1 stöds fortsatt; felaktiga data avvisas innan återställning.
+- Tydligare felmeddelanden om lagring eller samtida ändringar i flera fönster; felaktiga primärdata skrivs inte över automatiskt.
+### Tester
+- Automatiska regressionstester för vikter, progression, historik, filvalidering, lagring, reservpunkt och releasefiler. GitHub-kontroll av publicerad version och dess resurser.
+
 ## [1.1.2] – 2026-12-19
 ### Förbättringar
 - Ny heltäckande PPL-appikon i båda PNG-storlekarna.
@@ -55,5 +68,6 @@ Versionerna 1.0.0–1.0.4 är en retrospektiv sammanställning; exakta releaseda
 - Patch (1.0.x): mindre förbättringar och buggfixar.
 - Minor (1.x.0): nya bakåtkompatibla funktioner.
 - Major (x.0.0): större förändringar.
-- Vid varje apprelease uppdateras versionsnummer, appens ändringslogg, denna fil och service workerns cacheversion.
+- Vid varje apprelease skapas en ny versionsmapp, release.js uppdateras och testas mot appens HTML, ändringslogg och service worker.
+
 
