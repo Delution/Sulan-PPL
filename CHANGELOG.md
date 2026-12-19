@@ -2,6 +2,18 @@
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
 
+## [1.1.0] – 2026-12-19
+### Nytt
+- Logga faktisk vikt och repetitioner för de fyra huvudlyftens 1+-set. Veckoavslut föreslår konservativa TM-höjningar (2–5 reps: +2,5 kg; 6+: +5 kg) när alla huvudset i lyftet är markerade som klara och resultatet når målvikt. Godkänn varje höjning separat.
+- Historik per huvudlyft, graf över de senaste 24 sparade veckorna, högsta träningsmax och bästa uppskattade 1RM.
+- Export och återställning av lokal träningsdata via JSON, inklusive assistansövningar, favoriter och aktuella set.
+- Valfri skärmvakenhet med Screen Wake Lock när mobilens webbläsare tillåter det.
+### Förbättringar
+- Behåller tidigare träningsdata vid uppdatering, inklusive träningsmax och befintliga setmarkeringar.
+- Historik begränsad till 104 veckor; personliga rekord sparas separat.
+- Veckan kan sparas eller nollställas utan historik. Tydlig varning vid lagringsfel.
+- Oförändrad appikon och timer utan ljudsignal.
+
 ## [1.0.6] – 2026-12-19
 ### Buggfixar
 - Android: använd ogenomskinlig PNG som maskable ikon istället för SVG.
@@ -34,3 +46,4 @@ Versionerna 1.0.0–1.0.4 är en retrospektiv sammanställning; exakta releaseda
 - Minor (1.x.0): nya bakåtkompatibla funktioner.
 - Major (x.0.0): större förändringar.
 - Vid varje apprelease uppdateras versionsnummer, appens ändringslogg, denna fil och service workerns cacheversion.
+
