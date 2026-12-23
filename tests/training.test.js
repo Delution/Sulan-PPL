@@ -30,15 +30,15 @@ globalThis.window={addEventListener(){}};
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
 globalThis.confirm=()=>true;globalThis.alert=()=>{};
 globalThis.Option=class extends El{constructor(t,v){super('option');this.textContent=t;this.value=v}};
-const stateModule=await import('../release-1.3.1/state.js');
-const {setDoneForAMRAP,recommend,showWeek,finishWeek,clearWeek}=await import('../release-1.3.1/progression.js');
-const {showHistory}=await import('../release-1.3.1/statistics.js');
-const {setWeight,days,baseTM}=await import('../release-1.3.1/program.js');
-const {e1rm}=await import('../release-1.3.1/validation.js');
-const {mountTM,render}=await import('../release-1.3.1/workouts.js');
-const {remember}=await import('../release-1.3.1/exercises.js');
-const {mountSettings}=await import('../release-1.3.1/settings.js');
-const {nextSet}=await import('../release-1.3.1/panels.js');
+const stateModule=await import('../release-1.4.0/state.js');
+const {setDoneForAMRAP,recommend,showWeek,finishWeek,clearWeek}=await import('../release-1.4.0/progression.js');
+const {showHistory}=await import('../release-1.4.0/statistics.js');
+const {setWeight,days,baseTM}=await import('../release-1.4.0/program.js');
+const {e1rm}=await import('../release-1.4.0/validation.js');
+const {mountTM,render}=await import('../release-1.4.0/workouts.js');
+const {remember}=await import('../release-1.4.0/exercises.js');
+const {mountSettings}=await import('../release-1.4.0/settings.js');
+const {nextSet}=await import('../release-1.4.0/panels.js');
 test('all original prescribed weights remain unchanged with the original TM',()=>{
  for(let d=0;d<days.length;d++)for(let j=0;j<2;j++)for(const item of days[d][j+2][1].split(' ')){
    const w=item.split(':')[0];assert.equal(setWeight(w,d,j,baseTM),w.replace('.',','));
@@ -52,11 +52,11 @@ test('mobile training flow: load, render, exercise memory, progression, history,
  assert.equal(s.tm[0],100);assert.equal(s.done['0-0-0'],true);assert.equal(s.extra[1][0].weight,'55');assert.equal(s.bank.Latsdrag.reps,'12');
  assert.match(id('work').textContent,/Tisdag/);
  const work=id('work'),panels=()=>work.querySelectorAll('[data-exercise]'),sets=()=>work.querySelectorAll('[data-set-key]');
- let first=sets()[0];assert.equal(first.dataset.setKey,'1-0-0');assert.ok(first.classList.contains('next-set'));assert.equal(panels()[0].open,true);
+ let first=sets()[0];assert.equal(first.dataset.setKey,'1-0-0');assert.ok(first.classList.contains('next-set'));assert.equal(id('session-progress').max,33);assert.equal(id('session-progress').value,0);assert.equal(first.children.length,4);assert.equal(panels()[0].open,true);
  first.querySelector('input').checked=true;first.querySelector('input').onchange();
- assert.ok(!first.classList.contains('next-set'));assert.ok(sets()[1].classList.contains('next-set'));
+ assert.equal(id('session-progress').value,1);assert.ok(!first.classList.contains('next-set'));assert.ok(sets()[1].classList.contains('next-set'));
  for(let k=1;k<9;k++){const cb=sets()[k].querySelector('input');cb.checked=true;cb.onchange()}
- assert.equal(panels()[0].open,false);assert.equal(panels()[0].classList.contains('exercise-complete'),true);
+ assert.equal(id('session-progress').value,9);assert.equal(panels()[0].open,false);assert.equal(panels()[0].classList.contains('exercise-complete'),true);
  assert.equal(nextSet(s).key,'1-1-0');
  panels()[0].open=true;render();assert.equal(panels()[0].open,true);
  // Day labels are independent of fixed program and are stored as plain text.

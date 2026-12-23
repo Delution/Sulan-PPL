@@ -2,6 +2,17 @@
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
 
+## [1.4.0] – 2026-12-23
+### Mobil och design
+- Modernare huvudvy med diskret versionsnummer, genväg till historik och kugghjul för inställningar, säkerhetskopior och nyheter.
+- Kompakt passväljare med tydlig markering av aktivt pass och framstegsstapel för dagens genomförda set.
+- Setrader i fyra tydliga kolumner: set, vikt, reps och klar. Turkos markering för nästa set, grönt för genomförda set och guld för 1+-reps.
+- Förbättrade hopfällbara övningskort, statusmarkeringar och kompakt assistanslayout.
+- Kompakt fast vilotimer med tydlig nedräkning och start-/stoppknappar.
+- Förbättrade historikkort och graf med enklare axlar, markörer och datum. Fast stängknapp även i historik och inställningar.
+### Kompatibilitet
+- Träningsprogram, progression, timerlogik, lagring och säkerhetskopior använder samma dataformat. Ingen ominstallation behövs.
+
 ## [1.3.1] – 2026-12-23
 ### Mobil och användarvänlighet
 - Fast stängknapp uppe till höger i ändringsloggen, synlig även när äldre nyheter scrollas.

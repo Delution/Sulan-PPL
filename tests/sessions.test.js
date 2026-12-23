@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {emptySessions,previousSession,syncAssistSession,correctCompleted,resetAssistSlot} from '../release-1.3.1/sessions.js';
-import {nextSet,setCount} from '../release-1.3.1/panels.js';
-import {normalize} from '../release-1.3.1/state.js';
-import {validateBackup} from '../release-1.3.1/validation.js';
+import {emptySessions,previousSession,syncAssistSession,correctCompleted,resetAssistSlot} from '../release-1.4.0/sessions.js';
+import {nextSet,setCount} from '../release-1.4.0/panels.js';
+import {normalize} from '../release-1.4.0/state.js';
+import {validateBackup} from '../release-1.4.0/validation.js';
 const fresh=()=>normalize({tm:[100,100,120,55],done:{},day:0,duration:120,end:0});
 function set(s,d,j,k,checked=true){
  s.done[d+'-'+(j+2)+'-'+k]=checked;syncAssistSession(s,d,j);

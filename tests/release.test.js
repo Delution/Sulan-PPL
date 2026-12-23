@@ -39,3 +39,16 @@ test('changelog close button stays outside the scrolling content and opens at ne
  assert.match(css,/#changelog-body\{[^}]*overflow-y:auto/);
  assert.match(main,/\$\('changelog-body'\)\.scrollTop=0/);
 });
+test('mobile layout keeps all essential controls reachable and preserves changelog navigation',()=>{
+ const html=read('index.html'),css=read(R.directory+'/styles.css'),main=read(R.directory+'/main.js'),workouts=read(R.directory+'/workouts.js');
+ for(const id of ['app-version','open-history','open-backup','version-button','clock','duration','start','stop','backup-file','export-backup','keep-awake','day-names','restore-local']){
+   assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1,id);
+ }
+ assert.match(html,/<dialog id="backup-dialog"[^>]*>.*?id="version-button"/s);
+ assert.match(main,/if\(\$\('backup-dialog'\)\.open\)\$\('backup-dialog'\)\.close\(\);\$\('changelog'\)\.showModal/);
+ assert.match(workouts,/bar\.max=total;bar\.value=count/);
+ assert.match(workouts,/l\.append\(number,weight,reps,c\)/);
+ assert.match(css,/\.timer-dock\{position:fixed/);
+ assert.match(css,/\.set-row\.done\{/);
+ assert.match(css,/\.set-row\.plus \.set-reps\{/);
+});
