@@ -30,15 +30,15 @@ globalThis.window={addEventListener(){}};
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
 globalThis.confirm=()=>true;globalThis.alert=()=>{};
 globalThis.Option=class extends El{constructor(t,v){super('option');this.textContent=t;this.value=v}};
-const stateModule=await import('../release-1.4.0/state.js');
-const {setDoneForAMRAP,recommend,showWeek,finishWeek,clearWeek}=await import('../release-1.4.0/progression.js');
-const {showHistory}=await import('../release-1.4.0/statistics.js');
-const {setWeight,days,baseTM}=await import('../release-1.4.0/program.js');
-const {e1rm}=await import('../release-1.4.0/validation.js');
-const {mountTM,render}=await import('../release-1.4.0/workouts.js');
-const {remember}=await import('../release-1.4.0/exercises.js');
-const {mountSettings}=await import('../release-1.4.0/settings.js');
-const {nextSet}=await import('../release-1.4.0/panels.js');
+const stateModule=await import('../release-1.4.1/state.js');
+const {maybeRecord,setDoneForAMRAP,recommend,showWeek,finishWeek,clearWeek}=await import('../release-1.4.1/progression.js');
+const {showHistory}=await import('../release-1.4.1/statistics.js');
+const {setWeight,days,baseTM}=await import('../release-1.4.1/program.js');
+const {e1rm}=await import('../release-1.4.1/validation.js');
+const {mountTM,render}=await import('../release-1.4.1/workouts.js');
+const {remember}=await import('../release-1.4.1/exercises.js');
+const {mountSettings}=await import('../release-1.4.1/settings.js');
+const {nextSet}=await import('../release-1.4.1/panels.js');
 test('all original prescribed weights remain unchanged with the original TM',()=>{
  for(let d=0;d<days.length;d++)for(let j=0;j<2;j++)for(const item of days[d][j+2][1].split(' ')){
    const w=item.split(':')[0];assert.equal(setWeight(w,d,j,baseTM),w.replace('.',','));
@@ -54,7 +54,7 @@ test('mobile training flow: load, render, exercise memory, progression, history,
  const work=id('work'),panels=()=>work.querySelectorAll('[data-exercise]'),sets=()=>work.querySelectorAll('[data-set-key]');
  let first=sets()[0];assert.equal(first.dataset.setKey,'1-0-0');assert.ok(first.classList.contains('next-set'));assert.equal(id('session-progress').max,33);assert.equal(id('session-progress').value,0);assert.equal(first.children.length,4);assert.equal(panels()[0].open,true);
  first.querySelector('input').checked=true;first.querySelector('input').onchange();
- assert.equal(id('session-progress').value,1);assert.ok(!first.classList.contains('next-set'));assert.ok(sets()[1].classList.contains('next-set'));
+ assert.equal(id('session-progress').value,1);assert.equal(id('session-progress-fill').style.width,(100/33)+'%');assert.ok(Number(id('timer-arc').attributes['stroke-dashoffset'])<1);assert.ok(!first.classList.contains('next-set'));assert.ok(sets()[1].classList.contains('next-set'));
  for(let k=1;k<9;k++){const cb=sets()[k].querySelector('input');cb.checked=true;cb.onchange()}
  assert.equal(id('session-progress').value,9);assert.equal(panels()[0].open,false);assert.equal(panels()[0].classList.contains('exercise-complete'),true);
  assert.equal(nextSet(s).key,'1-1-0');
@@ -67,8 +67,8 @@ test('mobile training flow: load, render, exercise memory, progression, history,
  remember({name:'Latsdrag',weight:'60',reps:'10'});stateModule.save();assert.equal(s.bank.Latsdrag.weight,'60');
  for(let k=0;k<9;k++)s.done['1-0-'+k]=true;
  setDoneForAMRAP(1,0,2,true,'92.5');s.amrap[0].reps=6;stateModule.save();
- assert.equal(s.amrap[0].weight,95);assert.equal(recommend(0).next,105);
- s.amrap[0].reps=3;assert.equal(recommend(0).next,102.5);
+ assert.equal(s.amrap[0].weight,95);assert.equal(recommend(0).next,105);assert.equal(maybeRecord(1),true);assert.match(id('training-toast').textContent,/Nytt uppskattat 1RM-rekord/);assert.equal(maybeRecord(1),false);
+ s.amrap[0].reps=3;assert.equal(recommend(0).next,102.5);assert.equal(maybeRecord(1),false);
  s.amrap[0].reps=1;assert.equal(recommend(0).next,100);
  s.amrap[0].reps=6;s.done['1-0-8']=false;assert.equal(recommend(0).next,100);
  s.done['1-0-8']=true;s.amrap[0].weight=90;assert.equal(recommend(0).next,100);

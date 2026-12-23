@@ -2,6 +2,15 @@
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
 
+## [1.4.1] – 2026-12-23
+### Animationer och återkoppling
+- Setmarkeringar och nästa set får en mjuk färgövergång och bockeffekt; framstegsstapeln uppdateras animerat.
+- Kort ljuseffekt vid avklarad övning, animerad vilocirkel och tre diskreta pulser när vilan är klar.
+- Passbyte, öppning/stängning av träningskort, rullande setvikter vid ändrat TM och knapprespons.
+- Guldfärgad bekräftelse vid nytt uppskattat 1RM-rekord samt grön bekräftelse när samtliga set i dagens pass är klara.
+- Historikens kurvor ritas in, dialoger glider upp och logotypen tonas in vid start.
+- Kortvariga effekter som respekterar systemets inställning för minskad rörelse. Oförändrade träningsdata, lagringsformat och offlinefunktion.
+
 ## [1.4.0] – 2026-12-23
 ### Mobil och design
 - Modernare huvudvy med diskret versionsnummer, genväg till historik och kugghjul för inställningar, säkerhetskopior och nyheter.
