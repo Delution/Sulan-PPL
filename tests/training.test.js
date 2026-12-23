@@ -30,15 +30,15 @@ globalThis.window={addEventListener(){}};
 globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
 globalThis.confirm=()=>true;globalThis.alert=()=>{};
 globalThis.Option=class extends El{constructor(t,v){super('option');this.textContent=t;this.value=v}};
-const stateModule=await import('../release-1.3.0/state.js');
-const {setDoneForAMRAP,recommend,showWeek,finishWeek,clearWeek}=await import('../release-1.3.0/progression.js');
-const {showHistory}=await import('../release-1.3.0/statistics.js');
-const {setWeight,days,baseTM}=await import('../release-1.3.0/program.js');
-const {e1rm}=await import('../release-1.3.0/validation.js');
-const {mountTM,render}=await import('../release-1.3.0/workouts.js');
-const {remember}=await import('../release-1.3.0/exercises.js');
-const {mountSettings}=await import('../release-1.3.0/settings.js');
-const {nextSet}=await import('../release-1.3.0/panels.js');
+const stateModule=await import('../release-1.3.1/state.js');
+const {setDoneForAMRAP,recommend,showWeek,finishWeek,clearWeek}=await import('../release-1.3.1/progression.js');
+const {showHistory}=await import('../release-1.3.1/statistics.js');
+const {setWeight,days,baseTM}=await import('../release-1.3.1/program.js');
+const {e1rm}=await import('../release-1.3.1/validation.js');
+const {mountTM,render}=await import('../release-1.3.1/workouts.js');
+const {remember}=await import('../release-1.3.1/exercises.js');
+const {mountSettings}=await import('../release-1.3.1/settings.js');
+const {nextSet}=await import('../release-1.3.1/panels.js');
 test('all original prescribed weights remain unchanged with the original TM',()=>{
  for(let d=0;d<days.length;d++)for(let j=0;j<2;j++)for(const item of days[d][j+2][1].split(' ')){
    const w=item.split(':')[0];assert.equal(setWeight(w,d,j,baseTM),w.replace('.',','));

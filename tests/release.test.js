@@ -32,3 +32,10 @@ test('service worker caches a complete release before installation and rejects m
  await install();assert.ok(assets.has(scope+R.directory+'/storage.js'));assert.equal(assets.size,R.assets.length+4);
  cache.match=async()=>({text:async()=>'<html data-release="old">'});await assert.rejects(install(),/Release/);assert.equal(deleted,true);
 });
+test('changelog close button stays outside the scrolling content and opens at newest entry',()=>{
+ const html=read('index.html'),css=read(R.directory+'/styles.css'),main=read(R.directory+'/main.js');
+ assert.match(html,/<dialog id="changelog"[^>]*><header class="changelog-header">.*?<form method="dialog"><button class="changelog-close"[^>]*aria-label="Stäng ändringsloggen"[^>]*>×<\/button><\/form><\/header><div id="changelog-body">/s);
+ assert.match(css,/#changelog\[open\]\{display:flex;flex-direction:column\}/);
+ assert.match(css,/#changelog-body\{[^}]*overflow-y:auto/);
+ assert.match(main,/\$\('changelog-body'\)\.scrollTop=0/);
+});

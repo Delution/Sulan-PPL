@@ -2,6 +2,11 @@
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
 
+## [1.3.1] – 2026-12-23
+### Mobil och användarvänlighet
+- Fast stängknapp uppe till höger i ändringsloggen, synlig även när äldre nyheter scrollas.
+- Ändringsloggen öppnas fortsatt med den senaste versionen högst upp.
+
 ## [1.3.0] – 2026-12-19
 ### Träningspass
 - Nästa oavklarade set markeras diskret i turkost, inklusive assistansövningar. En stängd övning får samma markering när nästa set finns där.
