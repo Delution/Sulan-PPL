@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TrainingStorage,KEY,RESERVE,REV} from '../release-1.4.2/storage.js';
-import {normalize} from '../release-1.4.2/state.js';
-import {validateBackup} from '../release-1.4.2/validation.js';
+import {TrainingStorage,KEY,RESERVE,REV} from '../release-1.4.3/storage.js';
+import {normalize} from '../release-1.4.3/state.js';
+import {validateBackup} from '../release-1.4.3/validation.js';
 const legacy=()=>({tm:[100,100,120,55],done:{'1-0-0':true},day:1,duration:90,end:Date.now()+90000,extra:Array.from({length:5},()=>Array.from({length:4},()=>({name:'',weight:'',reps:''}))),bank:{Latsdrag:{weight:'55',reps:'12'}},favorites:['Latsdrag'],recent:['Latsdrag'],custom:['Egen test']});
 const local=initial=>{const values=new Map(Object.entries(initial));return {values,getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)}};
 // Minimal asynchronous IDB test double: requests finish before transaction completion.

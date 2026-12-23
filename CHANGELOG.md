@@ -2,6 +2,10 @@
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
 
+## [1.4.3] – 2026-12-23
+### Finjustering
+- Tog bort introanimationen och den glidande övergången vid byte av träningsdag. Övriga animationer och träningsdata är oförändrade.
+
 ## [1.4.2] – 2026-12-23
 ### Finjustering
 - Logotypens introanimation förlängd från 0,38 till 1,2 sekunder med mjuk början och avslutning. Övriga funktioner, animationer och appstart förblir oförändrade.

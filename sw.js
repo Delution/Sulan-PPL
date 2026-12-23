@@ -1,5 +1,5 @@
 // The immutable release directory is retained on GitHub in future releases.
-importScripts('./release-1.4.2/release.js');
+importScripts('./release-1.4.3/release.js');
 const R=self.SULAN_RELEASE,C='sulan-v'+R.version,scope=self.registration.scope;
 const url=path=>new URL(path,scope).href;
 const shell=url('index.html');
