@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {motionAllowed,animate,cancelMotion,togglePanel,rollWeight} from '../release-1.4.1/motion.js';
+import {motionAllowed,animate,cancelMotion,togglePanel,rollWeight} from '../release-1.4.2/motion.js';
 import {readFileSync} from 'node:fs';
-const read=n=>readFileSync(new URL('../release-1.4.1/'+n,import.meta.url),'utf8');
+const read=n=>readFileSync(new URL('../release-1.4.2/'+n,import.meta.url),'utf8');
 
 test('reduced motion and unsupported animation use immediate functional state',()=>{
   globalThis.matchMedia=()=>({matches:true});
@@ -36,7 +36,7 @@ test('all animation surfaces present; no external dependencies; reduced motion C
   assert.match(pro,/celebrate\('record'/);assert.match(work,/celebrate\('complete'/);
   assert.match(css,/button:active:not\(:disabled\)/);
   assert.match(stats,/history-segment/);assert.match(css,/dialog\[open\]\{animation:dialog-in/);
-  assert.match(css,/\.app-header \.brand\{animation:brand-in/);
+  assert.match(css,/\.app-header \.brand\{animation:brand-in 1\.2s ease-in-out both/);
   assert.match(css,/prefers-reduced-motion:reduce/);
   assert.match(motion,/prefers-reduced-motion: reduce/);
 });

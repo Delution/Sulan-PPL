@@ -2,6 +2,10 @@
 
 Alla betydande ändringar dokumenteras här. Nyaste versionen först. Framtida versioner får datum och relevanta rubriker för nya funktioner, förbättringar och buggfixar.
 
+## [1.4.2] – 2026-12-23
+### Finjustering
+- Logotypens introanimation förlängd från 0,38 till 1,2 sekunder med mjuk början och avslutning. Övriga funktioner, animationer och appstart förblir oförändrade.
+
 ## [1.4.1] – 2026-12-23
 ### Animationer och återkoppling
 - Setmarkeringar och nästa set får en mjuk färgövergång och bockeffekt; framstegsstapeln uppdateras animerat.
